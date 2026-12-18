@@ -13,6 +13,9 @@ const pages = {
   '/i-nostri-servizi/': '/servizi/',
   '/sezione-le-nostre-soluzioni/': '/soluzioni/',
   '/contact/': '/contatti/',
+  '/il-servizio-per-agenti-e-clienti-soddisfatti/': '/servizi/implementazione-zendesk/',
+  '/privacy-policy/': '/privacy/',
+  '/my-account/': '/',
 };
 const all = { ...pages, ...legacy };
 
