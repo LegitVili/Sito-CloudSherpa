@@ -1,0 +1,7 @@
+# Cloudflare Pages: gli indirizzi di prova *.pages.dev non vanno indicizzati
+# (i canonical puntano a cloudsherpa.it). Il dominio vero resta indicizzabile.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

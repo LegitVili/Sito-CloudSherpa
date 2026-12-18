@@ -40,4 +40,15 @@ I form di contatto e di audit inviano i dati all'indirizzo indicato nella variab
 
 ## Pubblicazione
 
-Qualsiasi hosting statico: comando di build `npm run build`, cartella da pubblicare `dist`.
+Hosting previsto: **Cloudflare Pages** su account CloudSherpa, collegato a questo repository. Ogni push sul branch di produzione pubblica il sito.
+
+| Impostazione | Valore |
+| --- | --- |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node | 22 (da `.nvmrc`) |
+
+- Redirect 301: `public/_redirects`. Intestazioni (noindex sugli indirizzi `*.pages.dev`): `public/_headers`.
+- `vercel.json` serve solo per l'anteprima su Vercel e si può togliere quando l'anteprima non serve più.
+- Dopo una modifica all'elenco dei vecchi indirizzi: `node scripts/build-redirects.mjs`.
