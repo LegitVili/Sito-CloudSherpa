@@ -21,6 +21,14 @@ await fs.writeFile(path.join(ROOT, 'public/_redirects'), lines.join('\n') + '\n'
 
 const vercel = {
   trailingSlash: true,
+  // L'indirizzo di prova su vercel.app non va indicizzato: i canonical puntano a cloudsherpa.it.
+  headers: [
+    {
+      source: '/(.*)',
+      has: [{ type: 'host', value: 'sito-cloud-sherpa.vercel.app' }],
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+    },
+  ],
   redirects: Object.entries(all).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
 };
 await fs.writeFile(path.join(ROOT, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n');
